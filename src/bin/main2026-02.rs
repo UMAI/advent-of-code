@@ -22,10 +22,14 @@ fn main() {
     prev_waypoint = 'r';
     let mut maximized_distance: u64 = 0;
     loop {
+        // longest distance between two waypoints is when they are the same
+        // hence exhaust all of the same waypoints at once, no need to iterate 1 by 1
         maximized_distance += waypoint_counts[&prev_waypoint] * 6;
         waypoint_counts
             .entry(prev_waypoint)
             .and_modify(|count| *count = 0);
+
+        // find the farthest next waypoint that was not visited yet
         let mut farthest_next: char = prev_waypoint;
         let mut max_distance_to_next: u64 = 0;
         for next_waypoint in waypoint_counts.keys() {
@@ -39,9 +43,12 @@ fn main() {
                     distance_between_waypoints(&prev_waypoint, next_waypoint, &waypoint_index)
             }
         }
+
+        // if we couldn't find a new waypoint to visit - break
         if farthest_next == prev_waypoint {
             break;
         }
+
         maximized_distance += max_distance_to_next;
         prev_waypoint = farthest_next;
         waypoint_counts
