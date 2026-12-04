@@ -33,6 +33,10 @@ fn shortest_instructions_sequence_v2(barcode: &str) -> usize {
         let start = Instant::now();
         let mut instruction_seq: Vec<char> = barcode.chars().take(sequence_len).collect();
         let mut instruction_seq_matches = true;
+        // iterate over the barcode comparing colors to the colors in the appropriate position in the instruction set
+        // if there was a '?' in the instruction set it will be replaced with the first non-'?' element
+        // from the appropriate position later in the barcode
+        // to make sure that two or more different colors don't match with the same '?' in the instruction set
         for (index, color) in barcode.chars().skip(sequence_len).enumerate() {
             if instruction_seq[index % sequence_len] == '?' && color != '?' {
                 instruction_seq[index % sequence_len] = color;
